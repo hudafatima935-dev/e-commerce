@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PakCart — One Page Demo</title>
+  <meta name="description" content="PakCart — Pakistani products marketplace (demo)" />
+  <style>
+    :root{
+      --green:#0a7a3f;
+      --gold:#d09b2c;
+      --muted:#f6f7f8;
+      --card-bg:#ffffff;
+      --max-width:1100px;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; margin:0;color:#1b1b1b;background:var(--muted)}
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 18px}
+    /* header */
+    header.site-header{background:linear-gradient(90deg,#063b20,#084e2a);color:#fff;position:sticky;top:0;z-index:60}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{font-weight:800;font-size:20px;color:var(--gold);text-decoration:none}
+    nav.main-nav a{color:#fff;text-decoration:none;margin:0 12px;font-weight:600}
+    .header-actions{display:flex;align-items:center;gap:10px}
+    .header-actions input{padding:8px 10px;border-radius:20px;border:none;width:220px}
+    .btn{background:var(--green);color:#fff;padding:10px 14px;border-radius:10px;border:none;cursor:pointer}
+    .btn-outline{background:transparent;border:2px solid var(--green);color:var(--green);padding:8px 12px;border-radius:10px}
+    .btn-ghost{background:transparent;border:none;color:#fff;cursor:pointer}
+    /* hero */
+    .hero{padding:48px 0;background:linear-gradient(180deg, rgba(0,0,0,0.03), rgba(0,0,0,0.03))}
+    .hero-inner{display:flex;gap:26px;align-items:center}
+    .hero-text h1{font-size:30px;margin:0 0 8px}
+    .hero-text p{margin:0 0 12px;color:#2b2b2b}
+    .hero-media img{width:520px;max-width:100%;border-radius:var(--radius);box-shadow:0 8px 32px rgba(2,10,5,0.06)}
+    /* layout */
+    .layout{display:grid;grid-template-columns:280px 1fr;gap:22px;padding:26px 0}
+    /* filters */
+    aside.filters{background:var(--card-bg);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.04)}
+    aside.filters h3{margin:0 0 8px}
+    aside label{display:block;margin-top:12px;font-weight:600;color:#333}
+    aside select, aside input{width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #eee}
+    /* products */
+    .products-area h1{margin:0 0 14px}
+    .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .product-card{background:var(--card-bg);border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(0,0,0,0.05);display:flex;flex-direction:column}
+    .product-card img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+    .product-card h4{margin:10px 0 6px;font-size:16px}
+    .product-card p{margin:0 0 10px;color:#555}
+    .card-actions{margin-top:auto;display:flex;gap:10px;align-items:center}
+    .price{font-weight:700;color:var(--green)}
+    /* cart drawer */
+    .cart-drawer{position:fixed;right:18px;top:80px;width:360px;max-height:80vh;background:var(--card-bg);box-shadow:0 12px 40px rgba(2,10,5,0.18);border-radius:12px;padding:12px;overflow:auto;transform:translateX(110%);transition:transform .28s ease;z-index:120}
+    .cart-drawer.open{transform:translateX(0)}
+    .cart-item{display:flex;gap:12px;align-items:center;border-bottom:1px solid #eee;padding:12px 6px}
+    .cart-item img{width:84px;height:64px;object-fit:cover;border-radius:8px}
+    .cart-summary{padding:12px;margin-top:10px;border-radius:10px;background:#fafafa}
+    /* footer */
+    footer.site-footer{background:#063b20;color:#fff;padding:26px 0;margin-top:28px}
+    footer .container{display:flex;justify-content:space-between;align-items:center}
+    footer a{color:var(--gold)}
+    /* responsive */
+    @media (max-width:1000px){ .product-grid{grid-template-columns:repeat(2,1fr)} .layout{grid-template-columns:1fr} .filters{order:2}}
+    @media (max-width:600px){ .product-grid{grid-template-columns:1fr} .header-inner{flex-direction:column;gap:8px} .header-actions input{display:none} .hero-inner{flex-direction:column} .cart-drawer{right:12px;left:12px;width:auto} }
+    /* small helper */
+    .muted{color:#666;font-size:14px}
+    .flex{display:flex;gap:10px;align-items:center}
+    .center{display:flex;align-items:center;justify-content:center}
+    .small{font-size:13px}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#">Pak<span style="color:#fff">Cart</span></a>
+
+      <nav class="main-nav">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <input id="topSearch" type="search" placeholder="Search products..." />
+        <button id="openCartBtn" class="btn">Cart (<span id="cartCountHeader">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="home" class="hero">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>Pakistani craftsmanship — modern convenience</h1>
+          <p class="muted">Handpicked clothing, accessories & home decor from across Pakistan. Fast delivery across the country.</p>
+          <div style="margin-top:12px">
+            <a href="#shop" class="btn">Shop Now</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <!-- Unsplash source returns a relevant image -->
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT74Rx5rK9RtELiLXcFKJxSLGtcwZdsCJeBSA&s" style="width: 150px;" alt="Pakistani products">
+        </div>
+      </div>
+    </section>
+
+    <section id="shop" style="padding-top:22px">
+      <div class="layout">
+        <aside class="filters" aria-label="Filters">
+          <h3>Filters</h3>
+          <label>Category</label>
+          <select id="filterCategory">
+            <option value="all">All</option>
+            <option value="clothing">Clothing</option>
+            <option value="accessories">Accessories</option>
+            <option value="home">Home</option>
+          </select>
+
+          <label>Sort</label>
+          <select id="sortProducts">
+            <option value="default">Featured</option>
+            <option value="price-asc">Price: Low → High</option>
+            <option value="price-desc">Price: High → Low</option>
+          </select>
+
+          <label style="margin-top:12px">Search</label>
+          <input id="filterSearch" type="search" placeholder="Search by name or description">
+
+          <div style="margin-top:18px" class="muted small">Tip: Use Search + Category together to quickly find items.</div>
+        </aside>
+
+        <section class="products-area">
+          <h1>Shop</h1>
+          <div id="productsGrid" class="product-grid"></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="about" style="padding:24px 0">
+      <div style="background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.04)">
+        <h3>About PakCart</h3>
+        <p class="muted">PakCart features curated Pakistani-made clothing, footwear, accessories and home decor — chosen for quality and design.</p>
+      </div>
+    </section>
+
+    <section id="contact" style="padding:18px 0 80px">
+      <div style="background:#fff;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.04)">
+        <h3>Contact</h3>
+        <p class="muted">For demo support, just refresh or clear localStorage if cart gets stale.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div>© <span id="yearFooter"></span> PakCart — Made in Pakistan 🇵🇰</div>
+      <div>Follow: <a href="#">Instagram</a> • <a href="#">Facebook</a></div>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <strong>Your Cart</strong>
+      <div>
+        <button id="clearCartBtn" class="btn btn-outline small">Clear</button>
+        <button id="closeCartBtn" class="btn small">Close</button>
+      </div>
+    </div>
+    <div id="cartItems"></div>
+    <div id="cartSummary" class="cart-summary"></div>
+  </div>
+
+  <script>
+    // ---------- Data (Unsplash source images for Pakistani items) ----------
+    const products = [
+      {id:1, name:"Embroidered Lawn Suit", category:"clothing", price:2790, desc:"Lightweight summer lawn with traditional embroidery.", image:"https://pk.khaadi.com/on/demandware.static/-/Sites-khaadi-master-catalog/default/dwdf5a5b1d/images/hi-res/est24636b_multi_1.jpg"},
+      {id:2, name:"Silk Shawl", category:"accessories", price:1490, desc:"Premium silk shawl — elegant finish.", image:"https://www.tajmehalhandicrafts.com/wp-content/uploads/2023/06/photoroom_016_20230301_182028.jpeg?v=1688112851"},
+      {id:3, name:"Khussa Shoes", category:"accessories", price:2200, desc:"Hand-stitched traditional khussa footwear.", image:"https://tassels.pk/cdn/shop/products/Tulip.jpg?v=1748186325&width=2160"},
+      {id:4, name:"Hand Bag", category:"home", price:1200, desc: "Beautiful Handbang for girls", image:"https://www.clair.pk/cdn/shop/products/8_99292859-b62d-41b3-b702-14ab491f6e6b.jpg?v=1704398084"},
+      {id:5, name:"Handcrafted Pottery", category:"home", price:950, desc:"Locally made pottery piece.", image:"https://shopcanyoncreekpottery.com/cdn/shop/files/IMG_4941_photo2.jpg?v=1741810863&width=533"},
+      {id:6, name:"Men's Kurta", category:"clothing", price:2100, desc:"Comfortable kurta for everyday wear.", image:"https://static-01.daraz.pk/p/60e24e926ef802d7015c48349cb8b9b2.jpg"}
+    ];
+
+    // ---------- Utility helpers ---------
+    const qs = s => document.querySelector(s);
+    const qsa = s => Array.from(document.querySelectorAll(s));
+    const formatPKR = n => 'PKR ' + Number(n).toLocaleString();
+
+    // ---------- Cart: stored as { id: qty } in localStorage ----------
+    const CART_KEY = 'pakcart_demo_cart';
+    function getCart(){ return JSON.parse(localStorage.getItem(CART_KEY) || '{}'); }
+    function saveCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+
+    function addToCart(id, qty=1){
+      const cart = getCart();
+      cart[id] = (cart[id] || 0) + qty;
+      saveCart(cart);
+      updateCartCount();
+      renderCartDrawer();
+    }
+    function removeFromCart(id){
+      const cart = getCart();
+      delete cart[id];
+      saveCart(cart);
+      updateCartCount();
+      renderCartDrawer();
+    }
+    function updateQuantity(id, qty){
+      const cart = getCart();
+      if(qty <= 0) delete cart[id]; else cart[id] = qty;
+      saveCart(cart);
+      updateCartCount();
+      renderCartDrawer();
+    }
+    function clearCart(){
+      localStorage.removeItem(CART_KEY);
+      updateCartCount();
+      renderCartDrawer();
+    }
+
+    function updateCartCount(){
+      const cart = getCart();
+      const count = Object.values(cart).reduce((s,n)=>s+n,0);
+      qsa('#cartCountHeader,#cartCount').forEach(el=>{ if(el) el.textContent = count; });
+      const headerCountSpan = qs('#cartCountHeader');
+      if(headerCountSpan) headerCountSpan.textContent = count;
+    }
+
+    // ---------- Create product card ----------
+    function createProductCard(p){
+      const div = document.createElement('div');
+      div.className = 'product-card';
+      div.innerHTML = `
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
+        <h4>${p.name}</h4>
+        <p class="muted small">${p.desc}</p>
+        <p class="price">${formatPKR(p.price)}</p>
+        <div class="card-actions">
+          <a class="btn-outline" href="product.html?id=${p.id}" style="text-decoration:none;padding:8px 10px;border-radius:8px">View</a>
+          <button class="btn add-cart" data-id="${p.id}">Add to Cart</button>
+        </div>
+      `;
+      div.querySelector('.add-cart').addEventListener('click', ()=> {
+        addToCart(p.id,1);
+        // small visual feedback
+        showToast(`${p.name} added to cart`);
+      });
+      return div;
+    }
+
+    // ---------- Render products (with filters/search/sort) ----------
+    function renderProducts(){
+      const grid = qs('#productsGrid');
+      grid.innerHTML = '';
+      let list = products.slice();
+      const category = qs('#filterCategory')?.value || 'all';
+      const sort = qs('#sortProducts')?.value || 'default';
+      const q = (qs('#filterSearch')?.value || '').trim().toLowerCase();
+
+      if(category !== 'all') list = list.filter(x => x.category === category);
+      if(q) list = list.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+      if(sort === 'price-asc') list.sort((a,b) => a.price - b.price);
+      if(sort === 'price-desc') list.sort((a,b) => b.price - a.price);
+
+      if(list.length === 0){
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:20px;background:#fff;border-radius:10px;text-align:center">No products found.</div>';
+        return;
+      }
+      list.forEach(p => grid.appendChild(createProductCard(p)));
+    }
+
+    // ---------- Cart Drawer rendering ----------
+    function renderCartDrawer(){
+      const itemsEl = qs('#cartItems');
+      const summaryEl = qs('#cartSummary');
+      const cart = getCart();
+      itemsEl.innerHTML = '';
+      let total = 0;
+      if(Object.keys(cart).length === 0){
+        itemsEl.innerHTML = '<p class="muted">Your cart is empty.</p>';
+        summaryEl.innerHTML = '';
+        return;
+      }
+      for(const idStr of Object.keys(cart)){
+        const id = Number(idStr);
+        const qty = cart[idStr];
+        const p = products.find(x => x.id === id);
+        if(!p) continue;
+        const item = document.createElement('div');
+        item.className = 'cart-item';
+        item.innerHTML = `
+          <img src="${p.image}" alt="${p.name}">
+          <div style="flex:1">
+            <div style="font-weight:700">${p.name}</div>
+            <div class="muted small">${formatPKR(p.price)} • Qty: <input type="number" min="0" value="${qty}" data-id="${id}" class="cart-qty" style="width:64px;padding:6px;border-radius:6px;border:1px solid #eee"></div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:700">${formatPKR(p.price * qty)}</div>
+            <button class="btn btn-outline remove-item small" data-id="${id}" style="margin-top:8px">Remove</button>
+          </div>
+        `;
+        itemsEl.appendChild(item);
+        total += p.price * qty;
+      }
+      summaryEl.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><strong>Total</strong><strong>${formatPKR(total)}</strong></div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <button id="checkoutBtn" class="btn">Checkout</button>
+          <button id="continueBtn" class="btn btn-outline">Continue shopping</button>
+        </div>`;
+      // events for qty and remove
+      qsa('.cart-qty').forEach(inp => inp.addEventListener('change', e => {
+        const id = e.target.dataset.id;
+        const val = Number(e.target.value) || 0;
+        updateQuantity(id, val);
+      }));
+      qsa('.remove-item').forEach(b => b.addEventListener('click', e => {
+        const id = e.target.dataset.id;
+        removeFromCart(id);
+      }));
+      qs('#checkoutBtn')?.addEventListener('click', ()=> {
+        alert('Checkout is a demo — implement server checkout for production.'); clearCart();
+      });
+      qs('#continueBtn')?.addEventListener('click', ()=> toggleCart(false));
+    }
+
+    // ---------- Cart drawer open/close ----------
+    function toggleCart(open=true){
+      const drawer = qs('#cartDrawer');
+      if(open){
+        drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false');
+        renderCartDrawer();
+      } else {
+        drawer.classList.remove('open'); drawer.setAttribute('aria-hidden','true');
+      }
+    }
+
+    // ---------- Small toast for feedback ----------
+    let toastTimer = null;
+    function showToast(msg){
+      let el = qs('#pakcart_toast');
+      if(!el){
+        el = document.createElement('div');
+        el.id = 'pakcart_toast';
+        el.style = 'position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:#111;color:#fff;padding:10px 16px;border-radius:8px;z-index:9999;opacity:0;transition:opacity .25s';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg; el.style.opacity = '1';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(()=>{ el.style.opacity = '0'; }, 1800);
+    }
+
+    // ---------- Init & event bindings ----------
+    document.addEventListener('DOMContentLoaded', ()=> {
+      // fill year
+      qs('#yearFooter').textContent = new Date().getFullYear();
+
+      renderProducts();
+      updateCartCount();
+
+      // filters & search & sort
+      qs('#filterCategory')?.addEventListener('change', renderProducts);
+      qs('#filterSearch')?.addEventListener('input', () => { renderProducts(); });
+      qs('#sortProducts')?.addEventListener('change', renderProducts);
+
+      // header search (enter -> to filter)
+      qs('#topSearch')?.addEventListener('keypress', e => {
+        if(e.key === 'Enter'){ qs('#filterSearch').value = qs('#topSearch').value; renderProducts(); window.location.hash = '#shop' }
+      });
+
+      // cart open/close
+      qs('#openCartBtn')?.addEventListener('click', ()=> toggleCart(true));
+      qs('#closeCartBtn')?.addEventListener('click', ()=> toggleCart(false));
+      qs('#clearCartBtn')?.addEventListener('click', ()=> { if(confirm('Clear cart?')) clearCart(); });
+
+      // make sure if cart updated elsewhere we reflect
+      window.addEventListener('storage', ()=> { updateCartCount(); renderCartDrawer(); });
+
+      // if user arrives with ?search=... in URL, fill it
+      const params = new URLSearchParams(location.search);
+      const q = params.get('search');
+      if(q) { qs('#filterSearch').value = q; renderProducts(); window.location.hash = '#shop' }
+    });
+
+  </script>
+</body>
+</html>
